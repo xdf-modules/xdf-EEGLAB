@@ -70,7 +70,7 @@ if nargin < 1
 	[filename, filepath] = uigetfile('*.xdf;*.xdfz', 'Choose an XDF file -- pop_loadxdf()');
     drawnow;
 	if filename == 0 return; end
-    streams = load_xdf(filename);
+    streams = load_xdf(strcat(filepath,filename));
     allStreamNames = cellfun(@(x)x.info.name, streams, 'UniformOutput',false);
     allStreamTypes = cellfun(@(x)x.info.type, streams, 'UniformOutput',false);
     
@@ -149,4 +149,3 @@ if length(options) > 2
 else
     command = sprintf('EEG = pop_loadxdf(''%s'');',fullFileName);
 end
-
